@@ -1,0 +1,11 @@
+# INFO 4325 course folder: keep working files (PSD/AI/AF/DOCX), reference and stock
+# images, and lecture notes local only. Track just what info4325.html uses.
+assets/info4325/**
+!assets/info4325/**/
+!assets/info4325/web/**
+!assets/info4325/class-activities/2-Element hunt/Element Hunt - Perm Error.pdf
+!assets/info4325/class-activities/3-design detective/design detective.pdf
+!assets/info4325/class-activities/4-Find the focal point/GD Acvty 4 (revised).pdf
+!assets/info4325/class-activities/5-Type that speaks/Type_That_Speaks_Rationale.pdf
+!assets/info4325/class-activities/6-Build a color palette/Colour_Palette_Rationale.pdf
+!assets/info4325/class-activities/7-Infographic design/Act7 Infographic.pdf

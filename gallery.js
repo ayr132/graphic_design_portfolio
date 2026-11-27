@@ -150,3 +150,28 @@
     go(0);
   });
 })();
+
+// Opens each Design Lore thumbnail in a full-image lightbox.
+(function () {
+  const lightbox = document.querySelector(".lore-lightbox");
+  if (!lightbox) return;
+
+  const lightboxImage = lightbox.querySelector("img");
+  const lightboxTitle = lightbox.querySelector("h3");
+  const closeButton = lightbox.querySelector(".lore-lightbox-close");
+
+  document.querySelectorAll(".lore-full-image").forEach((button) => {
+    button.addEventListener("click", () => {
+      const source = button.dataset.fullImage;
+      lightboxImage.src = source;
+      lightboxImage.alt = button.dataset.fullTitle || "";
+      lightboxTitle.textContent = button.dataset.fullTitle || "Full image";
+      lightbox.showModal();
+    });
+  });
+
+  closeButton.addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+})();

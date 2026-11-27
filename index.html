@@ -1,39 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <link rel="icon" type="image/png" href="./assets/favicon_gd_icon_nobg.png">
     <meta charset="UTF-8" />
+    <link rel="icon" href="./favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/brand/favicon-192.png?v=2" />
+    <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aris Syazwan | Graphic Designer</title>
     <meta
       name="description"
       content="Creative portfolio for Aris Syazwan, a graphic designer specializing in branding, concept art inspired by anime, indie games and Disney films, and modern storytelling."
     />
-    <link rel="stylesheet" type="text/css" href="style.css?v=20261117" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daisyui@5.7.50/components/button.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daisyui@5.7.50/components/navbar.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daisyui@5.7.50/components/menu.css" />
+    <link rel="stylesheet" type="text/css" href="style.css?v=20261127r" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div class="page-shell">
-      <header class="topbar" aria-label="Main navigation">
-        <div class="brand" aria-label="Aris Syazwan branding">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>Aris Syazwan</span>
+      <header class="navbar topbar" aria-label="Main navigation">
+        <div class="navbar-start">
+          <div class="nav-mobile">
+            <button type="button" class="btn btn-ghost btn-circle nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
+              <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+          </div>
+          <div class="brand" aria-label="Aris Syazwan branding">
+            <img class="brand-logo" src="./assets/brand/logo-AS-nav.png" alt="" width="53" height="32" />
+            <span>Aris Syazwan</span>
+          </div>
         </div>
 
-        <nav class="nav" aria-label="Main menu">
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="about-me.html">About</a>
-          <a href="#contact">Contact</a>
+        <nav class="navbar-center nav" aria-label="Main menu">
+          <ul class="menu menu-horizontal">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="about-me.html">About</a></li>
+            <li><a href="info4325.html">Uni Project</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
         </nav>
 
-        <a class="button" href="#contact">Book a call</a>
+        <div class="navbar-end">
+          <a class="iridescent" href="#contact">Book a call<span class="drop-shadow" aria-hidden="true"></span></a>
+        </div>
       </header>
+
+      <div class="nav-overlay" id="nav-overlay">
+        <nav aria-label="Mobile menu">
+          <ul class="menu nav-overlay-menu">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="about-me.html">About</a></li>
+            <li><a href="info4325.html">Uni Project</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
 
       <main>
         <section class="hero" aria-labelledby="hero-title">
@@ -46,8 +76,8 @@
             </p>
 
             <div class="cta-row">
-              <a class="button primary" href="#work">View projects</a>
-              <a class="button" href="#contact">Let’s talk</a>
+              <a class="iridescent primary" href="#work">View projects<span class="drop-shadow" aria-hidden="true"></span></a>
+              <a class="iridescent" href="#contact">Let’s talk<span class="drop-shadow" aria-hidden="true"></span></a>
             </div>
 
             <div class="stats" aria-label="Portfolio statistics">
@@ -101,7 +131,7 @@
             </a>
 
             <a class="project-card" href="content-creation.html">
-              <img src="./assets/content creation/socialMediaThumbnail.png" alt="Social media thumbnail design" />
+              <img src="./assets/content creation/RSCsocialMediaThumbnail.png" alt="Social media thumbnail design" />
               <div class="project-info">
                 <strong>Content Creation</strong>
                 <span>Design</span>
@@ -125,7 +155,7 @@
             </a>
 
             <a class="project-card" href="infographic.html">
-              <img src="./assets/infographic/bm pembentangan.jpg" alt="Oil-Up petrol station project infographic" />
+              <img src="./assets/infographic/bmPembentangan.jpg" alt="Oil-Up petrol station project infographic" />
               <div class="project-info">
                 <strong>Infographic</strong>
                 <span>Print</span>
@@ -170,7 +200,6 @@
 
           <div class="services">
             <article class="service">
-              <span>01</span>
               <h3>Brand identity</h3>
               <p>
                 Logo systems, positioning, type direction, and visual language that help brands feel distinct from the first glance.
@@ -178,7 +207,6 @@
             </article>
 
             <article class="service">
-              <span>02</span>
               <h3>Campaign design</h3>
               <p>
                 Social layouts, event visuals, and digital art direction designed for attention in crowded, fast-moving spaces.
@@ -186,7 +214,6 @@
             </article>
 
             <article class="service">
-              <span>03</span>
               <h3>Packaging & art</h3>
               <p>
                 Print-ready visuals and product packaging crafted with tactile detail, rhythm, and a premium brand feel.
@@ -215,7 +242,7 @@
 
             <div class="quote">“Design should feel effortless, but never accidental.”</div>
 
-            <a class="button primary" href="about-me.html">More about me &rarr;</a>
+            <a class="iridescent primary" href="about-me.html">More about me &rarr;<span class="drop-shadow" aria-hidden="true"></span></a>
           </div>
         </section>
 
@@ -225,7 +252,7 @@
             <p>Available for selective collaborations and brand-led design projects.</p>
           </div>
 
-          <a class="button primary" href="mailto:ariszainul0408@gmail.com">ariszainul0408@gmail.com</a>
+          <a class="iridescent primary" href="mailto:ariszainul0408@gmail.com">ariszainul0408@gmail.com<span class="drop-shadow" aria-hidden="true"></span></a>
         </section>
       </main>
 
@@ -234,5 +261,6 @@
         <span>Branding • Campaigns • Visual systems</span>
       </footer>
     </div>
+    <script src="nav.js?v=20261127p" defer></script>
   </body>
 </html>
