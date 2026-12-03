@@ -2258,6 +2258,10 @@
         background: #fff;
       }
 
+      .pm-media img.pm-top {
+        object-position: top;
+      }
+
       .pm-media--single {
         grid-template-columns: 1fr;
       }
