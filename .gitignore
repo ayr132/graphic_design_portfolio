@@ -11,3 +11,6 @@ assets/info4325/**
 !assets/info4325/class-activities/7-Infographic design/Act7 Infographic.pdf
 !assets/info4325/class-activities/8-Photography1/GDAct8_photography1_aris.pdf
 !assets/info4325/class-activities/8-Photography1/GDAct8_photography1_student.pdf
+
+# Notion page exports used as content source; not part of the site
+notion_workspace/
