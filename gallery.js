@@ -151,6 +151,21 @@
   });
 })();
 
+// Marks landscape Design Lore images so CSS can show them wider (2/3) than
+// portrait and square ones (1/3). Near-square images (within 5%) count as square.
+(function () {
+  // Cropped images (.crop-landscape / .crop-portrait) take their size from the crop, not the file.
+  document.querySelectorAll(".lore-media:not(.crop-landscape, .crop-portrait) img").forEach((img) => {
+    const mark = () => {
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      const isLandscape = img.naturalWidth / img.naturalHeight > 1.05;
+      img.closest(".lore-media").classList.toggle("is-landscape", isLandscape);
+    };
+    if (img.complete) mark();
+    else img.addEventListener("load", mark, { once: true });
+  });
+})();
+
 // Opens each Design Lore thumbnail in a full-image lightbox.
 (function () {
   const lightbox = document.querySelector(".lore-lightbox");

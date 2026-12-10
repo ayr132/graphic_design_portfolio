@@ -24,7 +24,7 @@
   if (canTilt) {
     // [selector, max tilt in degrees]: large surfaces tilt less so they don't feel seasick.
     const TILT_TARGETS = [
-      [".project-card, .service, .about-facts li", 8],
+      [".project-card, .service, .about-facts li, .project-lore--plain .lore-media", 8],
       // Hero/feature images, CTA banner, project galleries (carousel is built by gallery.js, which runs first)
       [".visual-card, .cta-banner, .bio-card, .about-feature-media, .carousel-viewport, .project-gallery:not(.carousel) > img", 3],
     ];

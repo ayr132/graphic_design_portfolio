@@ -863,7 +863,10 @@
         padding-top: 42px;
       }
 
+      /* Project pages: description sits right under the title, not off to the right */
       .project-page .section-head {
+        flex-direction: column;
+        gap: 14px;
         align-items: flex-start;
         border: 0;
         text-align: left;
@@ -871,6 +874,30 @@
 
       .project-page .section-head p {
         text-align: left;
+      }
+
+      /* Small uppercase labels (Print, Behind the work, Creative direction, Project gallery) */
+      .project-page .eyebrow {
+        font-size: 12px;
+      }
+
+      /* Page description and the My Story / Design Lore / Gallery paragraphs */
+      .project-page .section-head p,
+      .project-page .project-story p:not(.eyebrow),
+      .project-page .project-lore p:not(.eyebrow),
+      .project-page .project-summary p:not(.eyebrow) {
+        max-width: 760px;
+        font-size: 22px;
+        line-height: 1.6;
+      }
+
+      /* My Story spans the full row (nothing sits beside it) and its text uses that width */
+      .project-page .project-story {
+        grid-column: 1 / -1;
+      }
+
+      .project-page .project-story p:not(.eyebrow) {
+        max-width: none;
       }
 
       .project-details {
@@ -899,8 +926,16 @@
         padding: clamp(26px, 4vw, 44px);
       }
 
+      /* Gallery heading: same type as the My Story / Design Lore headings, aligned with their text */
+      .project-summary {
+        padding: 0 clamp(26px, 4vw, 44px);
+        margin-bottom: 28px;
+        text-align: left;
+      }
+
       .project-story h2,
-      .project-lore h2 {
+      .project-lore h2,
+      .project-summary h2 {
         margin: 0 0 18px;
         font-family: "Cormorant Garamond", serif;
         font-size: clamp(2.2rem, 4vw, 3.4rem);
@@ -909,7 +944,8 @@
       }
 
       .project-story p:not(.eyebrow),
-      .project-lore p:not(.eyebrow) {
+      .project-lore p:not(.eyebrow),
+      .project-summary p:not(.eyebrow) {
         max-width: 680px;
         margin: 0 0 14px;
         color: var(--muted);
@@ -1860,6 +1896,143 @@
       .lore-list img {
         border: 0;
         border-radius: 10px;
+      }
+
+      /* Plain variant: no navy panel. Padding is kept so the content keeps its width. */
+      .project-lore.project-lore--plain {
+        border-color: transparent;
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .project-lore--plain .eyebrow,
+      .project-lore--plain p:not(.eyebrow) {
+        color: var(--muted);
+      }
+
+      /* No card box: each item sits straight in the column, image at full size. */
+      .project-lore--plain .lore-list {
+        gap: 48px;
+      }
+
+      .project-lore--plain .lore-list article {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      .project-lore--plain .lore-list article::before {
+        content: none;
+      }
+
+      .project-lore--plain .lore-list img {
+        height: auto;
+        border: 0;
+        border-radius: 0;
+        object-fit: contain;
+        background: transparent;
+      }
+
+      /* Image at a third of the column width; the column itself keeps its width.
+         Sized on the wrapper so the "View full image" button stays on the image. */
+      .project-lore--plain .lore-media {
+        width: 33.333%;
+        margin-inline: auto;
+        margin-bottom: 32px;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 20px 20px 50px rgba(7, 75, 131, 0.18);
+        /* Same tilt, lift and glare as the INFO 4325 cards (tilt values set by nav.js) */
+        transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--scale, 1));
+        transform-style: preserve-3d;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+      }
+
+      .project-lore--plain .lore-media:hover {
+        --scale: 1.03;
+        box-shadow: 24px 28px 60px rgba(7, 75, 131, 0.26);
+      }
+
+      .project-lore--plain .lore-media.is-tilting {
+        transition: transform 0.1s linear, box-shadow 0.4s ease;
+      }
+
+      .project-lore--plain .lore-media:hover .card-glare {
+        opacity: 1;
+      }
+
+      .project-lore--plain .lore-media .lore-full-image {
+        z-index: 3;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .project-lore--plain .lore-media {
+          transition: none;
+        }
+      }
+
+      /* External links in the story and lore text */
+      .project-details p a[href^="http"] {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Landscape images (marked by gallery.js) at 2/3 so they don't look tiny */
+      .project-lore--plain .lore-media.is-landscape {
+        width: 66.667%;
+      }
+
+      /* Cropped images (Banner/Bunting): banners 3:2 landscape at 2/3 width,
+         buntings 2:3 portrait at 1/3 width. "View full image" still shows the whole file. */
+      .project-lore--plain .lore-media.crop-landscape {
+        width: 66.667%;
+      }
+
+      .project-lore--plain .lore-media.crop-landscape img {
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+      }
+
+      .project-lore--plain .lore-media.crop-portrait img {
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+      }
+
+      /* Larger variant (Content Creation): images 1.25x the sizes above */
+      .project-lore--large .lore-media {
+        width: 41.667%;
+      }
+
+      .project-lore--large .lore-media.is-landscape {
+        width: 83.333%;
+      }
+
+      /* A third of a phone screen is too small to see or to fit the button. */
+      @media (max-width: 640px) {
+        .project-lore--plain .lore-media {
+          width: 70%;
+        }
+
+        .project-lore--large .lore-media {
+          width: 87.5%;
+        }
+
+        .project-lore--plain .lore-media.is-landscape,
+        .project-lore--plain .lore-media.crop-landscape {
+          width: 100%;
+        }
+      }
+
+      .project-lore--plain .lore-list h1 {
+        margin-bottom: 16px;
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+        line-height: 1.1;
+        color: var(--ink);
       }
 
       @media (prefers-reduced-motion: reduce) {
