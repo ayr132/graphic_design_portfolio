@@ -14,3 +14,7 @@ assets/info4325/**
 
 # Notion page exports used as content source; not part of the site
 notion_workspace/
+
+# Content creation: originals stay local; the site only uses the compressed copies in web/
+assets/content creation/*
+!assets/content creation/web/

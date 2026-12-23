@@ -2028,6 +2028,73 @@
         }
       }
 
+      /* Image beside its live Instagram embed (Content Creation); stacked on phones */
+      .lore-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+        align-items: center;
+        margin-bottom: 32px;
+      }
+
+      .project-lore--plain .lore-pair .lore-media,
+      .project-lore--plain .lore-pair .lore-media.is-landscape {
+        width: 100%;
+        margin-bottom: 0;
+      }
+
+      /* Section carousel: one 4:5 frame for every image shape, nothing cropped */
+      .lore-carousel {
+        min-width: 0;
+      }
+
+      .lore-track {
+        display: flex;
+        transition: transform 0.45s ease;
+      }
+
+      .lore-slide {
+        flex: 0 0 100%;
+        aspect-ratio: 4 / 5;
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .project-lore--plain .lore-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .lore-carousel .carousel-btn {
+        z-index: 3;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .lore-track {
+          transition: none;
+        }
+      }
+
+      .lore-instagram {
+        display: block;
+        width: 100%;
+        height: 680px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+      }
+
+      .lore-instagram--profile {
+        height: 410px;
+      }
+
+      @media (max-width: 760px) {
+        .lore-pair {
+          grid-template-columns: 1fr;
+        }
+      }
+
       .project-lore--plain .lore-list h1 {
         margin-bottom: 16px;
         font-size: clamp(1.8rem, 3vw, 2.4rem);

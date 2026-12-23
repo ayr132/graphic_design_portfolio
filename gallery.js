@@ -190,3 +190,95 @@
     if (event.target === lightbox) lightbox.close();
   });
 })();
+
+// Fits each Instagram embed to its content. Instagram posts its height as a MEASURE
+// message (0 while hidden); until then, and for profile embeds, the CSS height applies.
+(function () {
+  const embeds = Array.from(document.querySelectorAll(".lore-instagram"));
+  if (!embeds.length) return;
+
+  window.addEventListener("message", (event) => {
+    if (event.origin !== "https://www.instagram.com") return;
+    const embed = embeds.find((frame) => frame.contentWindow === event.source);
+    if (!embed) return;
+    let data = event.data;
+    try {
+      if (typeof data === "string") data = JSON.parse(data);
+    } catch {
+      return;
+    }
+    const height = data && data.type === "MEASURE" && data.details && Number(data.details.height);
+    if (height > 0) embed.style.height = `${height + 2}px`; // + top and bottom border
+  });
+})();
+
+// Carousel inside a Design Lore section. Slides show thumbnails; "View full image"
+// follows the current slide and opens its full-size copy in the lightbox.
+(function () {
+  document.querySelectorAll(".lore-carousel").forEach((carousel) => {
+    const media = carousel.querySelector(".lore-media");
+    const track = carousel.querySelector(".lore-track");
+    const fullButton = carousel.querySelector(".lore-full-image");
+    const slides = Array.from(track.children);
+    if (slides.length < 2) return;
+
+    const make = (cls, label, text = "") => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = cls;
+      button.setAttribute("aria-label", label);
+      button.textContent = text;
+      return button;
+    };
+    const prev = make("carousel-btn carousel-prev", "Previous image", "‹");
+    const next = make("carousel-btn carousel-next", "Next image", "›");
+    media.append(prev, next);
+
+    const footer = document.createElement("div");
+    footer.className = "carousel-footer";
+    const dotBox = document.createElement("div");
+    dotBox.className = "carousel-dots";
+    const dots = slides.map((_, i) => {
+      const dot = make("carousel-dot", `Go to image ${i + 1}`);
+      dot.addEventListener("click", () => go(i));
+      dotBox.append(dot);
+      return dot;
+    });
+    const counter = document.createElement("span");
+    counter.className = "carousel-counter";
+    counter.setAttribute("aria-live", "polite");
+    footer.append(dotBox, counter);
+    carousel.append(footer);
+
+    let index = 0;
+    function go(i) {
+      index = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      slides.forEach((slide, n) => (slide.inert = n !== index));
+      dots.forEach((dot, n) => dot.setAttribute("aria-current", String(n === index)));
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      const image = slides[index].querySelector("img");
+      fullButton.dataset.fullImage = image.dataset.fullImage;
+      fullButton.dataset.fullTitle = image.alt;
+    }
+
+    prev.addEventListener("click", () => go(index - 1));
+    next.addEventListener("click", () => go(index + 1));
+    carousel.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") go(index - 1);
+      if (event.key === "ArrowRight") go(index + 1);
+    });
+
+    // Swipe on touch screens.
+    let startX = null;
+    media.addEventListener("touchstart", (event) => (startX = event.touches[0].clientX), { passive: true });
+    media.addEventListener("touchend", (event) => {
+      if (startX === null) return;
+      const dx = event.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+
+    go(0);
+  });
+})();
